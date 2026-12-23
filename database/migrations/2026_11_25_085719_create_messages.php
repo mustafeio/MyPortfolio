@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -9,6 +8,11 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // This file was renamed, so the table may already exist.
+        if (Schema::hasTable('messages')) {
+            return;
+        }
+
         Schema::create('messages', function (Blueprint $table) {
             $table->id();
 

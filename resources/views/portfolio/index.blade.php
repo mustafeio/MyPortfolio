@@ -1,66 +1,72 @@
-
 @extends('portfolio.layout')
 
 @section('title', 'Home | Mustafe Yasin')
 
 @section('content')
 
-<section class="min-h-[85vh] flex items-center">
-    <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-2">
+<section class="mx-auto flex max-w-7xl flex-wrap items-center gap-14 px-6 pb-20 pt-10 lg:pb-24">
+    <div class="min-w-0 flex-[1_1_420px]">
+        <h1 class="font-display text-[clamp(2.75rem,5.4vw,4.75rem)] font-extrabold leading-[1.02] tracking-tight">
+            {{ $profile?->full_name ?: 'Mustafe Yasin Mohamed' }}
+        </h1>
 
-        <div>
-            <p class="mb-5 font-semibold tracking-widest text-cyan-400">
-                Hello I'm
-            </p>
+        <p class="mt-6 text-2xl font-medium leading-snug">
+            {{ $profile?->professional_title ?: 'Networking and cybersecurity' }}
+        </p>
 
-            <h1 class="text-5xl font-bold leading-tight md:text-7xl">
-                {{ $profile->full_name ?? 'Mustafe Yasin Mohamed' }}
-            </h1>
+        <p class="mt-4 max-w-md text-lg leading-relaxed text-mist">{{ $profile?->bio ?: 'Pick a device on the map to see my work, skills and certificates.' }}</p>
 
-            <h2 class="mt-5 text-2xl font-semibold text-cyan-400">
-                {{ $profile->professional_title ?? 'Networking & Cybersecurity' }}
-            </h2>
-
-            <p class="mt-6 max-w-xl leading-8 text-slate-400">
-                {{ $profile->bio ?? 'Welcome To My Personal Portfolio' }}
-            </p>
-
-            <div class="mt-9 flex flex-wrap gap-4">
-
-                <a href="{{ route('portfolio.projects') }}"
-                   class="rounded-lg bg-cyan-500 px-7 py-3 font-semibold text-[#020d20] hover:bg-cyan-400">
-                    View Projects
-                </a>
-
-                <a href="{{ route('portfolio.contact') }}"
-                   class="rounded-lg border border-cyan-500 px-7 py-3 font-semibold text-cyan-400 hover:bg-cyan-500 hover:text-[#020d20]">
-                    Contact Me
-                </a>
-
-                @if($profile && $profile->cv_file)
-                    <a href="{{ asset('storage/' . $profile->cv_file) }}"
-                       download
-                       class="rounded-lg border border-slate-500 px-7 py-3 font-semibold text-white hover:bg-slate-700">
-                        Download CV
-                    </a>
-                @endif
-
-            </div>
-        </div>
-
-        <div class="flex justify-center">
-            @if($profile && $profile->profile_image)
-                <img src="{{ asset('storage/' . $profile->profile_image) }}"
-                     alt="{{ $profile->full_name }}"
-                     class="h-72 w-72 rounded-full border-4 border-cyan-500 object-cover shadow-2xl shadow-cyan-500/20 md:h-96 md:w-96">
+        <div class="mt-8 flex flex-wrap gap-3.5">
+            @if($project)
+                <a href="{{ route('portfolio.projects') }}" class="rounded-md border-2 border-signal bg-signal px-6 py-3 font-semibold text-night hover:border-ink hover:bg-ink">See my projects</a>
             @else
-                <div class="flex h-72 w-72 items-center justify-center rounded-full border-4 border-cyan-500 bg-[#071a33] text-7xl font-bold text-cyan-400 md:h-96 md:w-96">
-                    MY
-                </div>
+                <a href="{{ route('portfolio.contact') }}" class="rounded-md border-2 border-signal bg-signal px-6 py-3 font-semibold text-night hover:border-ink hover:bg-ink">Contact me</a>
+            @endif
+
+            @if($profile?->cv_file)
+                <a href="{{ asset('storage/' . $profile->cv_file) }}" download
+                   class="rounded-md border-2 border-line px-6 py-3 font-semibold text-ink hover:border-signal hover:text-signal">
+                    Download CV
+                </a>
             @endif
         </div>
 
+        @if($socialLinks->isNotEmpty())
+            <div class="mt-8">
+                @include('portfolio.partials.social-icons')
+            </div>
+        @endif
     </div>
+
+    @include('portfolio.partials.network-map')
 </section>
+
+@if($mainCertificate)
+    <section class="border-t border-line/50">
+        <div class="mx-auto flex max-w-7xl flex-wrap gap-14 px-6 py-20">
+            @include('portfolio.partials.certificate-card', ['onHome' => true])
+
+            @if($timeline->isNotEmpty())
+                <ol class="ml-2 flex min-w-0 flex-[1_1_440px] flex-col gap-[18px] self-start border-l-2 border-line pl-7">
+                    @foreach($timeline as $certificate)
+                        <li class="relative flex gap-5 leading-relaxed">
+                            <span aria-hidden="true" class="absolute -left-9 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-signal bg-night"></span>
+                            <span class="w-20 shrink-0 text-mist">{{ $certificate->issue_date?->format('M Y') }}</span>
+                            <span class="min-w-0 font-medium">{{ $certificate->title }}</span>
+                        </li>
+                    @endforeach
+                </ol>
+            @endif
+        </div>
+    </section>
+@endif
+
+@if($project)
+    <section class="border-t border-line/50">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-14 px-6 py-20 lg:py-24">
+        @include('portfolio.partials.project-card', ['onHome' => true])
+        </div>
+    </section>
+@endif
 
 @endsection

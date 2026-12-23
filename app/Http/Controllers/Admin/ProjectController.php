@@ -56,14 +56,6 @@ public function store(Request $request)
 }
 
 
-    // Display one project
-    public function show(Project $project)
-    {
-        //
-    }
-
-
-
     // Show edit form
    public function edit(Project $project)
     {

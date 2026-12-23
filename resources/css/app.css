@@ -1,3 +1,34 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Site colors, as red green blue. Change a color here and it changes everywhere. */
+@layer base {
+    :root {
+        color-scheme: dark;
+        --night: 6 26 51; /* #061A33 page background */
+        --panel: 12 40 71; /* #0C2847 cards and boxes */
+        --device: 15 47 82; /* #0F2F52 devices on the network map */
+        --line: 58 92 126; /* #3A5C7E borders and map lines */
+        --signal: 111 224 245; /* #6FE0F5 buttons, links, active items */
+        --mist: 180 198 218; /* #B4C6DA secondary text */
+        --ink: 255 255 255; /* #FFFFFF main text */
+        --ok: 134 239 172; /* #86EFAC success messages */
+        --warn: 252 211 77; /* #FCD34D warnings, "in progress" */
+        --bad: 252 165 165; /* #FCA5A5 errors and delete */
+    }
+
+    :root[data-theme='light'] {
+        color-scheme: light;
+        --night: 243 247 251; /* #F3F7FB page background */
+        --panel: 255 255 255; /* #FFFFFF cards and boxes */
+        --device: 224 233 251; /* #E0E9FB devices on the network map */
+        --line: 124 143 176; /* #7C8FB0 borders and map lines */
+        --signal: 29 78 216; /* #1D4ED8 buttons, links, active items */
+        --mist: 55 65 81; /* #374151 secondary text */
+        --ink: 17 24 39; /* #111827 main text */
+        --ok: 22 101 52; /* #166534 success messages */
+        --warn: 133 80 0; /* #855000 warnings, "in progress" */
+        --bad: 180 35 24; /* #B42318 errors and delete */
+    }
+}

@@ -1,48 +1,23 @@
-
 @extends('portfolio.layout')
 
 @section('title', 'Projects | Mustafe Yasin')
 
 @section('content')
-<section class="min-h-[80vh] px-6 py-20">
-    <div class="mx-auto max-w-7xl">
-        <p class="font-semibold tracking-widest text-cyan-400">MY WORK</p>
-        <h1 class="mt-4 text-4xl font-bold">Projects</h1>
+@include('portfolio.partials.page-header', ['device' => 'projects', 'title' => 'Projects'])
 
-        <div class="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-            @forelse($projects as $project)
-                <div class="overflow-hidden rounded-xl border border-cyan-900/40 bg-[#071a33]">
-                    @if($project->image)
-                        <img src="{{ asset('storage/' . $project->image) }}"
-                             alt="{{ $project->title }}"
-                             class="h-52 w-full object-cover">
-                    @endif
-
-                    <div class="p-6">
-                        <h2 class="text-xl font-bold">{{ $project->title }}</h2>
-                        <p class="mt-3 text-slate-400">{{ $project->description }}</p>
-
-                        <p class="mt-4 text-sm text-cyan-400">
-                            {{ $project->technologies }}
-                        </p>
-
-                        <div class="mt-6 flex flex-wrap gap-4">
-                            @if($project->github_url)
-                                <a href="{{ $project->github_url }}" target="_blank"
-                                   class="text-cyan-400 hover:underline">GitHub</a>
-                            @endif
-
-                            @if($project->demo_url)
-                                <a href="{{ $project->demo_url }}" target="_blank"
-                                   class="text-cyan-400 hover:underline">Live Demo</a>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            @empty
-                <p class="text-slate-400">No projects have been added yet.</p>
-            @endforelse
+@forelse($projects as $project)
+    <section class="border-t border-line/50">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-14 px-6 py-20">
+            @include('portfolio.partials.project-card')
         </div>
-    </div>
-</section>
+    </section>
+@empty
+    <section class="border-t border-line/50">
+        <div class="mx-auto max-w-7xl px-6 py-20">
+            <h2 class="font-display text-[clamp(2rem,3.4vw,2.75rem)] font-bold leading-tight">My first projects are on the way</h2>
+            <p class="mt-5 max-w-prose text-lg text-mist">Until then, you can see what I have learned.</p>
+            <a href="{{ route('portfolio.certificates') }}" class="mt-7 inline-block rounded-md border-2 border-signal bg-signal px-6 py-3 font-semibold text-night hover:border-ink hover:bg-ink">See my certificates</a>
+        </div>
+    </section>
+@endforelse
 @endsection

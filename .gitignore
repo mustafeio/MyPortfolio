@@ -27,3 +27,5 @@ Homestead.yaml
 Thumbs.db
 # Local database backup
 /My_Portfolio
+# Preview pictures from Claude
+/Claude outputs

@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -18,6 +17,9 @@ use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
 use App\Models\Project;
 use App\Models\Certificate;
 use App\Models\Message;
+use App\Models\Profile;
+use App\Models\Setting;
+use App\Models\Skill;
 
 
 /*
@@ -49,6 +51,11 @@ Route::get('/education', [PortfolioController::class, 'education'])
 
 Route::get('/contact', [PortfolioController::class, 'contact'])
     ->name('portfolio.contact');
+
+// At most 5 messages per minute from one visitor
+Route::post('/contact', [PortfolioController::class, 'sendMessage'])
+    ->middleware('throttle:5,1')
+    ->name('portfolio.contact.send');
 
 
 
@@ -88,11 +95,27 @@ Route::middleware(['auth', 'admin'])->group(function () {
         $projectsCount = Project::count();
         $certificatesCount = Certificate::count();
         $messagesCount = Message::count();
+        $unreadCount = Message::where('is_read', false)->count();
+
+        // What visitors cannot see yet because it has not been filled in
+        $profile = Profile::first();
+
+        $missing = array_values(array_filter([
+            $projectsCount ? null : ['No projects', 'admin.projects.create', 'Add a project'],
+            Skill::exists() ? null : ['No skills', 'admin.skills.create', 'Add a skill'],
+            $profile?->bio ? null : ['No biography', 'admin.profile.edit', 'Write it'],
+            $profile?->cv_file ? null : ['No CV to download', 'admin.profile.edit', 'Upload a CV'],
+        ]));
+
+        $settings = Setting::pluck('value', 'key');
 
         return view('admin.dashboard', compact(
+            'settings',
+            'missing',
             'projectsCount',
             'certificatesCount',
-            'messagesCount'
+            'messagesCount',
+            'unreadCount'
         ));
 
     })->name('admin.dashboard');
@@ -100,6 +123,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     // Projects
     Route::resource('admin/projects', ProjectController::class)
+        ->except(['show'])
         ->names('admin.projects');
 
 
@@ -133,6 +157,10 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::put('/admin/settings', [SettingController::class, 'update'])
         ->name('admin.settings.update');
+
+    // Social links form on the dashboard
+    Route::put('/admin/social-links', [SettingController::class, 'updateSocialLinks'])
+        ->name('admin.social-links.update');
 
 
     // Portfolio Profile Management
